@@ -38,6 +38,12 @@ def validate(sentence: str) -> str:
         raise ValueError(f"entry is {len(words)} words, over the 25-word limit")
     if text.count(".") != 1 or not text.endswith("."):
         raise ValueError("entry must be exactly one sentence")
+    # The idea must be tied to the badge or the check-in loop: the rules
+    # say a call to market harder will not travel far, while an idea tied
+    # to the badge or the check-in loop can go a long way.
+    lowered = text.lower()
+    if "badge" not in lowered and "check-in" not in lowered:
+        raise ValueError("entry must name the badge or the check-in loop")
     return text
 
 
